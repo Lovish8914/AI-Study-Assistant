@@ -1,0 +1,14 @@
+Chapter 1: Principles of Computer Science
+Computer science investigates how data is represented, stored, transformed, and communicated using computational systems. Algorithms are precise sequences of steps used to solve well-defined computational problems. The efficiency of an algorithm can be studied by measuring its time complexity and space complexity as the size of the input grows.
+
+Chapter 2: Databases and Information Retrieval
+A relational database stores structured information in tables, with rows representing records and columns representing attributes. A primary key uniquely identifies each row in a database table. An index accelerates searches by maintaining an efficient lookup structure. Semantic search can retrieve relevant passages even when a query uses different vocabulary from the original document.
+
+Chapter 3: Machine Learning and Study Support
+Machine learning models learn patterns from examples or collected observations rather than from explicit rules for every situation. A training dataset is used to fit a predictive model, while a test dataset helps estimate generalization to unseen examples. Student quiz results provide evidence about strengths and weaknesses across subjects. Personalized revision recommendations should be informed by repeated quiz performance rather than a single answer.
+
+Chapter 4: Retrieval-Augmented Generation
+Retrieval-augmented generation combines a document retrieval step with a language model that produces a response using selected source passages. Sentence embedding models represent sentences as numerical vectors in a shared semantic space. A vector database stores embeddings and supports similarity searches that identify relevant passages for a user question. Source-grounded answers should cite supporting passages and should state when the retrieved notes do not contain enough evidence.
+
+Chapter 5: Learning and Assessment
+A quiz contains questions that test understanding of a subject. Immediate feedback allows students to identify concepts that require further practice. Tracking attempts across multiple sessions can reveal changes in performance over time. A learning platform should protect student records by ensuring that each authenticated account can access only its own uploaded files and quiz results.

@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: study
+      POSTGRES_PASSWORD: study_dev_password
+      POSTGRES_DB: studyassistant
+    ports: ["5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U study -d studyassistant"]
+      interval: 5s
+      retries: 15
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://study:study_dev_password@db:5432/studyassistant
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in a .env file before running Docker Compose}
+      STORAGE_DIR: /service/private_uploads
+      CHROMA_DIR: /service/chroma_data
+      EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - study_uploads:/service/private_uploads
+      - chroma_data:/service/chroma_data
+      - huggingface_cache:/root/.cache/huggingface
+volumes:
+  postgres_data:
+  study_uploads:
+  chroma_data:
+  huggingface_cache:

@@ -1,0 +1,18 @@
+package com.cgc.aistudyassistant.data
+
+data class RegisterRequest(val name: String, val email: String, val password: String)
+data class LoginRequest(val email: String, val password: String)
+data class TokenResponse(val userId: Long, val accessToken: String, val tokenType: String, val name: String)
+data class MaterialDto(val id: Long, val title: String, val originalFilename: String, val chunkCount: Int, val createdAt: String)
+data class AskRequest(val materialId: Long, val question: String, val style: String = "simple")
+data class SummaryRequest(val materialId: Long)
+data class SourceDto(val topic: String, val chunkIndex: Int, val preview: String)
+data class StudyResponse(val answer: String, val mode: String, val sources: List<SourceDto>)
+data class QuizRequest(val materialId: Long, val count: Int = 5)
+data class QuestionDto(val id: Long, val text: String, val choices: List<String>, val topic: String)
+data class QuizDto(val id: Long, val title: String, val generator: String, val questions: List<QuestionDto>)
+data class SubmittedAnswer(val questionId: Long, val selectedIndex: Int)
+data class QuizSubmission(val answers: List<SubmittedAnswer>)
+data class QuizResult(val attemptId: Long, val scorePercent: Double, val correct: Int, val total: Int)
+data class TopicDto(val topic: String, val accuracyPercent: Double, val total: Int, val learningGroup: String)
+data class OverviewDto(val quizAttempts: Int, val averageScorePercent: Double, val analysisMode: String, val topics: List<TopicDto>, val recommendations: List<String>)

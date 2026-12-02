@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="My Study Library" android:textSize="25sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Upload a PDF, DOCX or TXT file (up to 10 MB), then select it." android:paddingTop="8dp" android:paddingBottom="8dp" />
+        <Button android:id="@+id/uploadButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Upload study material" />
+        <Button android:id="@+id/refreshButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Refresh my library" />
+        <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+        <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="12dp" />
+        <ListView android:id="@+id/materialList" android:layout_width="match_parent" android:layout_height="180dp" android:choiceMode="singleChoice" />
+        <TextView android:id="@+id/selectedText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="No material selected" android:textStyle="bold" android:padding="10dp" />
+        <Button android:id="@+id/askButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ask questions / Summarize" />
+        <Button android:id="@+id/quizButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Generate and take quiz" />
+        <Button android:id="@+id/analyticsButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Performance and recommendations" />
+        <Button android:id="@+id/logoutButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sign out" />
+    </LinearLayout>
+</ScrollView>

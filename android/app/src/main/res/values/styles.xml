@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.AIStudyAssistant" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#153D70</item>
+        <item name="colorPrimaryVariant">#0E2D58</item>
+        <item name="colorSecondary">#147D94</item>
+        <item name="android:statusBarColor">#0E2D58</item>
+        <item name="android:navigationBarColor">#0E2D58</item>
+    </style>
+</resources>
